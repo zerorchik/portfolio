@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Софія Задворна — AI/ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F5F6F8;
+    --paper-raised: #FFFFFF;
+    --ink: #12182B;
+    --graphite: #5B6472;
+    --line: #DFE3EA;
+    --signal: #3E6BE0;
+
+    --c-genai: #3E6BE0;
+    --c-cv: #1FA37D;
+    --c-nlp: #C23B6B;
+    --c-ml: #D69A1F;
+    --c-fund: #7A5CF0;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- HERO ---------- */
+
+  .hero {
+    padding: 72px 0 48px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin: 0 0 18px;
+  }
+
+  h1.name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(34px, 4.4vw, 52px);
+    line-height: 1.05;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .role {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 19px;
+    color: var(--graphite);
+    margin: 0 0 22px;
+  }
+
+  .pitch {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    max-width: 46ch;
+    margin: 0 0 28px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 3px;
+    display: inline-block;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  /* ---------- EMBEDDING MAP (signature) ---------- */
+
+  .map-box {
+    position: relative;
+    aspect-ratio: 500 / 460;
+  }
+
+  .map-caption {
+    position: absolute;
+    bottom: -26px;
+    left: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--graphite);
+    letter-spacing: 0.02em;
+  }
+
+  svg#emap circle {
+    transition: r 0.15s ease, opacity 0.15s ease;
+    cursor: pointer;
+  }
+  svg#emap circle:hover {
+    opacity: 1 !important;
+  }
+  svg#emap .node-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    fill: var(--graphite);
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  svg#emap .node-group:hover circle { r: 7; }
+  svg#emap .cluster-blob {
+    pointer-events: none;
+  }
+  svg#emap .cluster-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  svg#emap a {
+    cursor: pointer;
+  }
+  svg#emap a:hover .node-label {
+    fill: var(--ink);
+  }
+
+  /* ---------- FILTERS ---------- */
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 5;
+  }
+
+  .chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: var(--paper-raised);
+    cursor: pointer;
+    color: var(--graphite);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .chip:hover { color: var(--ink); }
+  .chip.active {
+    border-color: currentColor;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .chip .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* ---------- DOMAIN SECTIONS ---------- */
+
+  .domain {
+    padding: 48px 0 8px;
+  }
+
+  .domain-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .domain-tag {
+    width: 10px; height: 10px; border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .domain h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 16px;
+    padding-bottom: 20px;
+  }
+
+  .card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--card-accent, var(--signal));
+    border-radius: 4px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge-nda { background: #EFEFEF; color: var(--graphite); }
+  .badge-oss { background: #E9F0FF; color: var(--signal); }
+
+  .card p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--graphite);
+    margin: 0;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .stack span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--graphite);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 3px 7px;
+    border-radius: 3px;
+  }
+
+  .card-link {
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--signal);
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .card-link:hover { text-decoration: underline; }
+
+  .card.hidden { display: none; }
+
+  @keyframes cardPop {
+    0% { transform: scale(1); box-shadow: none; }
+    35% { transform: scale(1.035); box-shadow: 0 14px 32px rgba(18, 24, 43, 0.16); }
+    100% { transform: scale(1); box-shadow: none; }
+  }
+
+  .card.pop-highlight {
+    animation: cardPop 1s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ---------- FOOTER ---------- */
+
+  footer {
+    margin-top: 40px;
+    padding: 36px 0 60px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: var(--graphite);
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  footer a.gh {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .map-box { max-width: 320px; margin: 0 auto; }
+    .filters { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">Портфоліо проєктів · AI &amp; ML</p>
+      <h1 class="name">Софія Задворна</h1>
+      <p class="role">AI/ML Engineer</p>
+      <p class="pitch">
+        Комерційний досвід у production ML для рітейлу та GenAI/RAG-інфраструктурі,
+        доповнений широкою практикою в Computer Vision, NLP, класичному ML та
+        основах AI. Нижче — проєкти, згруповані за напрямком.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#projects">Дивитись проєкти</a>
+        <a class="btn btn-ghost" href="https://github.com/zerorchik" target="_blank" rel="noopener">GitHub профіль</a>
+      </div>
+    </div>
+    <div class="map-box">
+      <svg id="emap" viewBox="0 -20 500 460" width="100%" height="100%"></svg>
+      <p class="map-caption">карта проєктів у просторі напрямків</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap filters" id="filters">
+  <div class="chip active" data-filter="all">Усі проєкти</div>
+  <div class="chip" data-filter="genai"><span class="dot" style="background:var(--c-genai)"></span>GenAI / RAG / Agents</div>
+  <div class="chip" data-filter="cv"><span class="dot" style="background:var(--c-cv)"></span>Computer Vision</div>
+  <div class="chip" data-filter="nlp"><span class="dot" style="background:var(--c-nlp)"></span>NLP / ASR</div>
+  <div class="chip" data-filter="ml"><span class="dot" style="background:var(--c-ml)"></span>Classic ML / DS</div>
+  <div class="chip" data-filter="fund"><span class="dot" style="background:var(--c-fund)"></span>AI Fundamentals</div>
+</div>
+
+<div class="wrap" id="projects">
+
+  <!-- GenAI -->
+  <div class="domain" data-domain="genai">
+    <div class="domain-head">
+      <span class="domain-tag" style="background:var(--c-genai)"></span>
+      <h2>GenAI, RAG та AI Agents</h2>
+    </div>
+    <div class="cards">
+      <div class="card" id="proj-roadmap" data-cat="genai" style="--card-accent: var(--c-genai)">
+        <div class="card-top">
+          <h3>Roadmap мультиагентної AI інфраструктури</h3>
+          <span class="badge badge-nda">NDA</span>
+        </div>
+        <p>Мультиагентна AI-інфраструктура для рітейл-бізнесу: RAG над Confluence, агент пошуку рішень з нарад, sales-аналітика, store manager assistant, автоматизація аналітики.</p>
+        <div class="stack">
+          <span>Anthropic API</span><span>Qdrant</span><span>BGE-M3</span><span>Docker</span><span>Nginx</span>
+        </div>
+      </div>
+      <div class="card" id="proj-rag-systems" data-cat="genai" style="--card-accent: var(--c-genai)">
+        <div class="card-top">
+          <h3>RAG-systems — реалізації RAG-пайплайнів</h3>
+          <span class="badge badge-oss">Open source</span>
+        </div>
+        <p>Три самостійні реалізації: vector search на Qdrant, повний text-based RAG pipeline, розширений PDF RAG з agentic routing (перевірка потреби в retrieval перед пошуком).</p>
+        <div class="stack">
+          <span>LangChain</span><span>Qdrant</span><span>Groq API</span><span>SentenceTransformers</span>
+        </div>
+        <a class="card-link" href="https://github.com/zerorchik/RAG-systems" target="_blank" rel="noopener">github.com/zerorchik/RAG-systems →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV -->
+  <div class="domain" data-domain="cv">
+    <div class="domain-head">
+      <span class="domain-tag" style="background:var(--c-cv)"></span>
+      <h2>Computer Vision</h2>
+    </div>
+    <div class="cards">
+      <div class="card" id="proj-cv-pipeline" data-cat="cv" style="--card-accent: var(--c-cv)">
+        <div class="card-top">
+          <h3>Класичний CV pipeline: від пікселя до 3D</h3>
+          <span class="badge badge-oss">Open source</span>
+        </div>
+        <p>Геометричні трансформації, растрова обробка, HSV-сегментація, Harris + SIFT feature matching, нейромережа з нуля на NumPy, stereo vision і 3D point cloud, real-time AR-рендеринг.</p>
+        <div class="stack">
+          <span>OpenCV</span><span>Open3D</span><span>PyOpenGL</span><span>NumPy</span>
+        </div>
+        <a class="card-link" href="https://github.com/zerorchik/CV_6_labs" target="_blank" rel="noopener">github.com/zerorchik/CV_6_labs →</a>
+      </div>
+      <div class="card" id="proj-detection" data-cat="cv" style="--card-accent: var(--c-cv)">
+        <div class="card-top">
+          <h3>Object Detection &amp; Tracking</h3>
+          <span class="badge badge-oss">Open source</span>
+        </div>
+        <p>Haar Cascades та HOG-детекція, Harris+SIFT, Hough Circle Transform, порівняння трекерів MOSSE/KCF/CSRT, fine-tuning YOLOv8 з tracking через ByteTrack.</p>
+        <div class="stack">
+          <span>OpenCV</span><span>YOLOv8</span><span>ByteTrack</span>
+        </div>
+        <a class="card-link" href="https://github.com/zerorchik/SHI_v_OZ_6_labs" target="_blank" rel="noopener">github.com/zerorchik/SHI_v_OZ_6_labs →</a><br>
+        <a class="card-link" href="https://github.com/zerorchik/DS_labs" target="_blank" rel="noopener">github.com/zerorchik/DS_labs — lab_5, lab_6 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NLP -->
+  <div class="domain" data-domain="nlp">
+    <div class="domain-head">
+      <span class="domain-tag" style="background:var(--c-nlp)"></span>
+      <h2>NLP та ASR</h2>
+    </div>
+    <div class="cards">
+      <div class="card" id="proj-voice" data-cat="nlp" style="--card-accent: var(--c-nlp)">
+        <div class="card-top">
+          <h3>Voice Assistant та text mining pipeline</h3>
+          <span class="badge badge-oss">Open source</span>
+        </div>
+        <p>Розпізнавання мовлення (Google Speech API, українська мова), rule-based визначення наміру користувача, web scraping джерела та regex-based очищення тексту.</p>
+        <div class="stack">
+          <span>speech_recognition</span><span>BeautifulSoup</span><span>regex</span>
+        </div>
+        <a class="card-link" href="https://github.com/zerorchik/DS_labs" target="_blank" rel="noopener">github.com/zerorchik/DS_labs — lab_4 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ML/DS -->
+  <div class="domain" data-domain="ml">
+    <div class="domain-head">
+      <span class="domain-tag" style="background:var(--c-ml)"></span>
+      <h2>Classic ML та Data Science</h2>
+    </div>
+    <div class="cards">
+      <div class="card" id="proj-ecommerce-ml" data-cat="ml" style="--card-accent: var(--c-ml)">
+        <div class="card-top">
+          <h3>E-commerce ML: forecasting та кластеризація магазинів</h3>
+          <span class="badge badge-nda">NDA</span>
+        </div>
+        <p>Time series forecasting продажів, бінарна класифікація успішності відкриття магазину, unsupervised-кластеризація мережі за метриками ефективності.</p>
+        <div class="stack">
+          <span>pandas</span><span>scikit-learn</span>
+        </div>
+      </div>
+      <div class="card" id="proj-ml-bench" data-cat="ml" style="--card-accent: var(--c-ml)">
+        <div class="card-top">
+          <h3>Порівняльний аналіз алгоритмів класифікації та DL</h3>
+          <span class="badge badge-oss">Open source</span>
+        </div>
+        <p>Від описової статистики до benchmark 6+ алгоритмів класифікації (KNN, SVC, RandomForest, MLP) та Keras-моделей (Dense, CNN, LSTM) на MNIST/CIFAR-10/Fashion-MNIST.</p>
+        <div class="stack">
+          <span>scikit-learn</span><span>Keras/TensorFlow</span>
+        </div>
+        <a class="card-link" href="https://github.com/zerorchik/ML_labs" target="_blank" rel="noopener">github.com/zerorchik/ML_labs →</a>
+      </div>
+      <div class="card" id="proj-anomaly" data-cat="ml" style="--card-accent: var(--c-ml)">
+        <div class="card-top">
+          <h3>Forecasting, anomaly detection та rule-based рішення</h3>
+          <span class="badge badge-oss">Open source</span>
+        </div>
+        <p>МНК-тренди, детекція аномалій (medium/MNK/sliding window), alpha-beta фільтр, rule-based credit scoring, fraud detection через PyOD, статистичний аналіз за категоріями.</p>
+        <div class="stack">
+          <span>NumPy</span><span>PyOD</span><span>scikit-learn</span>
+        </div>
+        <a class="card-link" href="https://github.com/zerorchik/DS_labs" target="_blank" rel="noopener">github.com/zerorchik/DS_labs — lab_1, 2, 3, 7, 8 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fundamentals -->
+  <div class="domain" data-domain="fund">
+    <div class="domain-head">
+      <span class="domain-tag" style="background:var(--c-fund)"></span>
+      <h2>AI Fundamentals та класичні Agents</h2>
+    </div>
+    <div class="cards">
+      <div class="card" id="proj-fuzzy-rnn" data-cat="fund" style="--card-accent: var(--c-fund)">
+        <div class="card-top">
+          <h3>Нечітка логіка, PyTorch RNN, асоціативна пам'ять</h3>
+          <span class="badge badge-oss">Open source</span>
+        </div>
+        <p>Fuzzy inference system з автогенерацією правил, Fuzzy C-Means, три архітектури нейромереж на PyTorch (Feedforward, Cascadeforward, Elman/RNN), правило Хебба, генетичні алгоритми.</p>
+        <div class="stack">
+          <span>PyTorch</span><span>scikit-fuzzy</span>
+        </div>
+        <a class="card-link" href="https://github.com/zerorchik/MIT_labs" target="_blank" rel="noopener">github.com/zerorchik/MIT_labs →</a>
+      </div>
+      <div class="card" id="proj-search" data-cat="fund" style="--card-accent: var(--c-fund)">
+        <div class="card-top">
+          <h3>Класичні алгоритми пошуку в просторі станів</h3>
+          <span class="badge badge-oss">Open source</span>
+        </div>
+        <p>Limited Depth-First Search та Recursive Best-First Search на задачі 8-puzzle, з формальним представленням стану, евристикою та порівняльним бенчмарком на 20 стартових станах.</p>
+        <div class="stack">
+          <span>Python</span><span>pandas</span>
+        </div>
+        <a class="card-link" href="https://github.com/zerorchik/SHI_labs" target="_blank" rel="noopener">github.com/zerorchik/SHI_labs →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="wrap">
+  <footer>
+    <p>Живих демо для проєктів немає — кожен репозиторій супроводжується README з описом ходу роботи.</p>
+    <a class="gh" href="https://github.com/zerorchik" target="_blank" rel="noopener">github.com/zerorchik</a>
+  </footer>
+</div>
+
+<script>
+  // ---- Embedding-space hero visualization ----
+  const svg = document.getElementById('emap');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  const colors = {
+    genai: '#3E6BE0',
+    cv: '#1FA37D',
+    nlp: '#C23B6B',
+    ml: '#D69A1F',
+    fund: '#7A5CF0'
+  };
+
+  const domainNames = {
+    genai: 'GenAI / RAG',
+    cv: 'Computer Vision',
+    nlp: 'NLP / ASR',
+    ml: 'Classic ML / DS',
+    fund: 'AI Fundamentals'
+  };
+
+  // Фіксована розкладка: кожен кластер має центр, радіуси блідої сфери
+  // та ряд вузлів з рівномірним кроком, підібраним так, щоб підписи
+  // повністю вміщались у сферу і не перетинались із сусідніми кластерами.
+  const clusters = [
+    {
+      key: 'genai', cx: 115, cy: 80, rx: 108, ry: 55, step: 92,
+      labels: [
+        { text: 'RAG asst.', target: 'proj-roadmap' },
+        { text: 'RAG-systems', target: 'proj-rag-systems' }
+      ]
+    },
+    {
+      key: 'cv', cx: 365, cy: 80, rx: 108, ry: 55, step: 92,
+      labels: [
+        { text: 'CV pipeline', target: 'proj-cv-pipeline' },
+        { text: 'Detection', target: 'proj-detection' }
+      ]
+    },
+    {
+      key: 'nlp', cx: 400, cy: 225, rx: 82, ry: 48, step: 0,
+      labels: [
+        { text: 'Voice asst.', target: 'proj-voice' }
+      ]
+    },
+    {
+      key: 'fund', cx: 110, cy: 235, rx: 108, ry: 55, step: 92,
+      labels: [
+        { text: 'Fuzzy/RNN', target: 'proj-fuzzy-rnn' },
+        { text: 'Search', target: 'proj-search' }
+      ]
+    },
+    {
+      key: 'ml', cx: 255, cy: 365, rx: 155, ry: 55, step: 98,
+      labels: [
+        { text: 'Forecasting', target: 'proj-ecommerce-ml' },
+        { text: 'ML bench.', target: 'proj-ml-bench' },
+        { text: 'Anomaly', target: 'proj-anomaly' }
+      ]
+    }
+  ];
+
+  const allNodes = [];
+  clusters.forEach((cl) => {
+    const n = cl.labels.length;
+    const startOffset = -((n - 1) * cl.step) / 2;
+    for (let i = 0; i < n; i++) {
+      allNodes.push({
+        x: cl.cx + startOffset + i * cl.step,
+        y: cl.cy,
+        color: colors[cl.key],
+        label: cl.labels[i].text,
+        target: cl.labels[i].target
+      });
+    }
+  });
+
+  // бліді сфери-кластери, малюються першими, щоб вузли лежали поверх
+  clusters.forEach((cl) => {
+    const blob = document.createElementNS(NS, 'ellipse');
+    blob.setAttribute('class', 'cluster-blob');
+    blob.setAttribute('cx', cl.cx);
+    blob.setAttribute('cy', cl.cy);
+    blob.setAttribute('rx', cl.rx);
+    blob.setAttribute('ry', cl.ry);
+    blob.setAttribute('fill', colors[cl.key]);
+    blob.setAttribute('opacity', '0.10');
+    svg.appendChild(blob);
+
+    const label = document.createElementNS(NS, 'text');
+    label.setAttribute('class', 'cluster-label');
+    label.setAttribute('x', cl.cx);
+    label.setAttribute('y', cl.cy - cl.ry - 10);
+    label.setAttribute('text-anchor', 'middle');
+    label.setAttribute('fill', colors[cl.key]);
+    label.textContent = domainNames[cl.key];
+    svg.appendChild(label);
+  });
+
+  // з'єднувальні лінії всередині кожного кластера
+  clusters.forEach((cl) => {
+    const nodesInCluster = allNodes.filter((n) => n.color === colors[cl.key]);
+    for (let i = 0; i < nodesInCluster.length; i++) {
+      for (let j = i + 1; j < nodesInCluster.length; j++) {
+        const line = document.createElementNS(NS, 'line');
+        line.setAttribute('x1', nodesInCluster[i].x);
+        line.setAttribute('y1', nodesInCluster[i].y);
+        line.setAttribute('x2', nodesInCluster[j].x);
+        line.setAttribute('y2', nodesInCluster[j].y);
+        line.setAttribute('stroke', nodesInCluster[i].color);
+        line.setAttribute('stroke-width', '0.6');
+        line.setAttribute('opacity', '0.35');
+        svg.appendChild(line);
+      }
+    }
+  });
+
+  function popHighlight(el) {
+    if (!el) return;
+    el.classList.remove('pop-highlight');
+    // форсуємо reflow, щоб анімація перезапускалась навіть при повторному кліку
+    void el.offsetWidth;
+    el.classList.add('pop-highlight');
+    setTimeout(() => el.classList.remove('pop-highlight'), 1000);
+  }
+
+  allNodes.forEach((n) => {
+    const a = document.createElementNS(NS, 'a');
+    a.setAttribute('href', '#' + n.target);
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      chips.forEach((c) => c.classList.remove('active'));
+      document.querySelector('.chip[data-filter="all"]').classList.add('active');
+      domains.forEach((dom) => { dom.style.display = ''; });
+      const target = document.getElementById(n.target);
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => popHighlight(target), 1000);
+    });
+
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'node-group');
+
+    const circle = document.createElementNS(NS, 'circle');
+    circle.setAttribute('cx', n.x);
+    circle.setAttribute('cy', n.y);
+    circle.setAttribute('r', 5);
+    circle.setAttribute('fill', n.color);
+    circle.setAttribute('opacity', '0.9');
+    g.appendChild(circle);
+
+    const label = document.createElementNS(NS, 'text');
+    label.setAttribute('x', n.x);
+    label.setAttribute('y', n.y + 18);
+    label.setAttribute('class', 'node-label');
+    label.textContent = n.label;
+    g.appendChild(label);
+
+    a.appendChild(g);
+    svg.appendChild(a);
+  });
+
+  // ---- Filters ----
+  const chips = document.querySelectorAll('.chip');
+  const domains = document.querySelectorAll('.domain');
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.dataset.filter;
+
+      domains.forEach((dom) => {
+        if (filter === 'all' || dom.dataset.domain === filter) {
+          dom.style.display = '';
+        } else {
+          dom.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
